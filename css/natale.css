@@ -1,0 +1,133 @@
+/* ===== Stile natalizio: si carica dopo style.css ===== */
+
+.natale {
+    --rosso: #e30817;
+    --rosso-scuro: #b3202a;
+    --verde: #e30817;
+    --oro: #f2c14e;
+    --neve: #fffaf5;
+}
+
+.natale body {
+    background-color: var(--neve);
+}
+
+/* ---- Header ---- */
+.natale .header,
+.natale .desktop-header,
+.natale .mobile-header {
+    background: linear-gradient(180deg, var(--rosso) 0%, var(--rosso-scuro) 100%);
+    position: relative;
+    border-bottom: 4px solid var(--oro);
+}
+
+/* Luci intermittenti sotto l'header */
+.natale .header::after,
+.natale .desktop-header::after,
+.natale .mobile-header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -14px;
+    height: 10px;
+    pointer-events: none;
+    z-index: 3;
+    background-image:
+        radial-gradient(circle, #ff4d4d 3px, transparent 4px),
+        radial-gradient(circle, #ffd24d 3px, transparent 4px),
+        radial-gradient(circle, #4dff88 3px, transparent 4px),
+        radial-gradient(circle, #4da6ff 3px, transparent 4px);
+    background-size: 120px 10px;
+    background-position: 0 0, 30px 0, 60px 0, 90px 0;
+    background-repeat: repeat-x;
+    animation: natale-luci 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes natale-luci {
+    from { opacity: 0.45; filter: brightness(0.8); }
+    to   { opacity: 1;    filter: brightness(1.3); }
+}
+
+/* ---- Menu a pillole ---- */
+.natale .items {
+    background-color: var(--neve);
+    color: var(--verde);
+    border: 2px solid var(--oro);
+    transition: background-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.natale .items:hover {
+    background-color: var(--verde);
+    color: #fff;
+    transform: translateY(-2px) rotate(-1.5deg);
+}
+
+/* ---- Titoli ---- */
+.natale .title-storia {
+    color: var(--rosso);
+    text-shadow: 2px 2px 0 var(--oro);
+}
+
+.natale .title-image-container {
+    letter-spacing: 0;
+    font-size: 2.5em;
+    color: white
+}
+
+/* ---- Bottone contattaci ---- */
+.natale .contattaci {
+    background-color: var(--rosso);
+    border: 2px solid var(--oro);
+    box-shadow: 0 4px 10px rgba(138, 22, 32, 0.35);
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.natale .contattaci:hover {
+    background-color: var(--verde);
+    transform: scale(1.05);
+}
+
+
+/* Ogni livello si sposta di un multiplo esatto della sua tile: il loop è senza scatti */
+@keyframes natale-neve {
+    to {
+        background-position: 0 180px, 40px 180px, 90px 280px;
+    }
+}
+
+.contact-card {
+    background-color: var(--verde);
+    color: white;
+}
+
+.title-news {
+    color: red;
+    font-size: 3em;
+}
+
+#main-content {
+    background: linear-gradient(180deg, var(--rosso) 0%, var(--rosso-scuro) 100%);
+}
+
+a {
+    color: white
+}
+
+p {
+    color: white
+}
+
+h1, h2, h3, h4 {
+    color: white
+}
+
+
+article {
+    background: linear-gradient(180deg, var(--rosso) 0%, var(--rosso-scuro) 100%);
+    padding: 1.2em;
+}
+
+#wathsapp {
+    background-color: var(--verde);
+}

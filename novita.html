@@ -9,6 +9,22 @@
     <link rel="stylesheet" href="./css/style.css">
     <link rel="stylesheet" href="./css/mobile.css">
     <link rel="stylesheet" type="text/css" href="./css/header.css">
+
+    <script>
+        (function () {
+            var d = new Date(), m = d.getMonth(), g = d.getDate();
+            var natale = (m === 11) || (m === 0 && g <= 6) || location.search.indexOf('natale') > -1;
+            if (!natale) return;
+            document.documentElement.classList.add('natale');
+            var l = document.createElement('link');
+            l.rel = 'stylesheet';
+            l.href = './css/natale.css';
+            document.head.appendChild(l);
+            var s = document.createElement('script');
+            s.src = './js/natale.js';
+            document.head.appendChild(s);
+        })();
+    </script>
     <title>TheGiocher</title>
     <style>
         #test { height:80px; width:80px; position:fixed; background-color:rgb(84,175,42); border-radius:5px; right:1em; bottom:1em; }
